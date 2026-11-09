@@ -1,12 +1,11 @@
 import { ArrowDown } from "@phosphor-icons/react";
-import { activeProviders } from "../data/providers";
+import { activeProviders, totalCreditUsd } from "../data/providers";
 import Reveal from "./Reveal";
 import { useI18n } from "../i18n";
 
 /**
- * Editorial hero per Stitch: ribbon, 48px headline with italic accent,
- * dual CTA, 4-cell ledger stats bar. Counts derived from provider data.
- * ponytail: wire real audit timestamp when a status feed exists.
+ * Editorial hero: headline with italic accent, CTA, ledger stats bar. Every
+ * number is derived from provider data — no hardcoded audit timestamp.
  */
 export default function Hero() {
   const { t, isCjk } = useI18n();
@@ -18,10 +17,9 @@ export default function Hero() {
   const accentClass = isCjk ? "font-semibold not-italic" : "font-normal italic";
 
   const stats = [
-    { label: t("hero.stats.monitored"), value: `${count} active`, sub: `• ${verified} Fully Verified`, tone: "verified" },
-    { label: t("hero.stats.value"), value: "$593.00+", sub: "Across all models", tone: "muted" },
-    { label: t("hero.stats.dispute"), value: `${disputePct}%`, sub: `${disputed} under investigation`, tone: "disputed" },
-    { label: t("hero.stats.audit"), value: t("hero.stats.today"), sub: "04:12 UTC via NodeBot", tone: "accent" },
+    { label: t("hero.stats.monitored"), value: t("hero.stats.active", { n: count }), sub: `• ${t("hero.stats.verifiedSub", { n: verified })}`, tone: "verified" },
+    { label: t("hero.stats.value"), value: `$${totalCreditUsd.toLocaleString("en-US")}+`, sub: t("hero.stats.valueSub"), tone: "muted" },
+    { label: t("hero.stats.dispute"), value: `${disputePct}%`, sub: t("hero.stats.disputeSub", { n: disputed }), tone: "disputed" },
   ];
 
   return (
@@ -45,7 +43,7 @@ export default function Hero() {
           </div>
         </Reveal>
         <Reveal delay={120} className="mt-12 w-full max-w-4xl">
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-4">
+          <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3">
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col items-center bg-card p-4 text-center">
                 <dt className="label-caps text-muted">{s.label}</dt>
