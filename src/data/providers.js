@@ -114,7 +114,6 @@ export const PROVIDERS = [
     // "unverified" tag to "verified": the models are real and the pricing is
     // confirmed, even if the $3 signup credit itself is modest.
     favicon: "/favicons/aigratis/xiaomi-mimo.webp",
-    favicon: "/favicons/aigratis/xiaomi-mimo.webp",
     name: "Xiaomi Mimo",
     category: "Official Router",
     description:
@@ -229,7 +228,6 @@ export const PROVIDERS = [
     // credits), with card or crypto top-up. The reviews note it is crypto-first
     // and has a $200 monthly subscription floor plus invite gating, which is
     // why the rating is solid but not top despite the verified models.
-    favicon: "/favicons/aigratis/bai.webp",
     favicon: "/favicons/aigratis/bai.webp",
     name: "Bai",
     category: "API routers",
