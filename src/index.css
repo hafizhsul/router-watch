@@ -133,6 +133,26 @@ a {
   text-transform: uppercase;
 }
 
+/* 44px touch targets only where the pointer is coarse; desktop keeps the
+   compact 32px control bar. Inline links ignore min-height, so header and
+   footer link rows are switched to flex on touch. */
+@media (pointer: coarse) {
+  header a,
+  footer nav a,
+  button,
+  select,
+  input,
+  summary {
+    min-height: 44px;
+  }
+
+  /* Inline links ignore min-height; only the footer row needs flex. */
+  footer nav a {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
 /* Primary CTA per Stitch: solid accent, no glow */
 .cta-primary {
   display: inline-flex;

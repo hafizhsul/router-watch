@@ -12,7 +12,7 @@ export default function LanguageSwitcher({ compact = false }) {
 
   if (compact) {
     return (
-      <div className="hidden items-center gap-1 border-l border-line pl-2 lg:flex">
+      <div className="flex items-center gap-1 border-l border-line pl-2">
         <Globe size={16} aria-hidden="true" className="shrink-0 text-muted" />
         <label htmlFor="lang-select" className="sr-only">
           {t("nav.language")}

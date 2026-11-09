@@ -70,10 +70,10 @@ export default function ProviderCard({ provider }) {
             )}
           </span>
           <div className="min-w-0">
-            <p className="label-caps m-0 truncate text-muted">
+            <p className="label-caps m-0 break-words text-muted">
               {categoryLabel(provider.category)}
             </p>
-            <h3 className="font-display mt-0.5 truncate text-base font-bold text-ink">
+            <h3 className="font-display mt-0.5 break-words text-base font-bold text-ink">
               {provider.name}
             </h3>
           </div>
@@ -89,7 +89,7 @@ export default function ProviderCard({ provider }) {
         )}
       </div>
 
-      <p className="line-clamp-3 flex-1 text-xs leading-relaxed text-ink-soft">
+      <p className="flex-1 text-xs leading-relaxed text-ink-soft">
         {description}
       </p>
 
@@ -107,12 +107,17 @@ export default function ProviderCard({ provider }) {
                 {m}
               </li>
             ))}
+            {provider.models.length > 4 && (
+              <li className="pl-3 text-muted">
+                {t("card.moreModels", { n: provider.models.length - 4 })}
+              </li>
+            )}
           </ul>
         </div>
       )}
 
       <div className="mb-5 mt-4 flex flex-wrap items-center gap-1.5">
-        {tags.slice(0, 2).map((tag) => (
+        {tags.map((tag) => (
           <span
             key={tag}
             className="rounded border border-line bg-subtle px-2 py-0.5 font-mono text-[11px] text-muted"
