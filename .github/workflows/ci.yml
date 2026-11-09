@@ -27,6 +27,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Test
+        run: npm test
+
       - name: Build
         run: npm run build
 
@@ -44,8 +47,8 @@ jobs:
               done
           # /assets/ is cached as immutable for a year, so every file there
           # must carry a content hash. Vite emits index-DBZWXerv.js for bundles
-          # and sora-latin-wght-normal-CawQDOvP.woff2 for fonts; both are
-          # fingerprinted, just with different suffixes.
+          # and plus-jakarta-sans-latin-600-normal-BR_Ojra4.woff2 for fonts;
+          # both are fingerprinted, just with different suffixes.
           find dist/assets -type f -printf '%f\n' | while read -r file; do
             case "$file" in
               *.js) pattern='-????????.js' ;;
