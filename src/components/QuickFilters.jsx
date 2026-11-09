@@ -4,11 +4,10 @@ import { useI18n } from "../i18n";
 const QUICK_KEYS = ["verified", "claude", "agents", "deepseek"];
 
 /**
- * Quick filter pills strip per Stitch. Delegates to App state via callbacks;
- * "verified" maps to the sort slot, model keys map to the model filter.
- * ponytail: add active-chip state when App exposes the current filter.
+ * Quick filter pills strip. "verified" is a real verification filter (toggle);
+ * the model keys set a text query, since they are search terms, not enum values.
  */
-export default function QuickFilters({ onQuick, onReset }) {
+export default function QuickFilters({ onQuick, onReset, verifiedOnly = false }) {
   const { t } = useI18n();
 
   return (
@@ -16,19 +15,25 @@ export default function QuickFilters({ onQuick, onReset }) {
       <div className="site-shell flex items-center justify-between gap-4 overflow-x-auto">
         <div className="flex shrink-0 items-center gap-2">
           <span className="label-caps mr-1 text-muted">{t("quick.title")}:</span>
-          {QUICK_KEYS.map((key) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => onQuick(key)}
-              className="flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1 font-mono text-xs text-ink transition-colors hover:border-accent"
-            >
-              {key === "verified" && (
-                <span aria-hidden="true" className="size-1.5 rounded-full" style={{ backgroundColor: "var(--badge-verified-text)" }} />
-              )}
-              {t(`quick.${key}`)}
-            </button>
-          ))}
+          {QUICK_KEYS.map((key) => {
+            const active = key === "verified" && verifiedOnly;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => onQuick(key)}
+                aria-pressed={key === "verified" ? verifiedOnly : undefined}
+                className={`flex items-center gap-1.5 rounded-full border bg-card px-3 py-1 font-mono text-xs transition-colors ${
+                  active ? "border-accent text-ink" : "border-line text-ink hover:border-accent"
+                }`}
+              >
+                {key === "verified" && (
+                  <span aria-hidden="true" className="size-1.5 rounded-full" style={{ backgroundColor: "var(--badge-verified-text)" }} />
+                )}
+                {t(`quick.${key}`)}
+              </button>
+            );
+          })}
           <button
             type="button"
             onClick={onReset}

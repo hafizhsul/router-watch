@@ -7,7 +7,7 @@ import ProviderCard from "./components/ProviderCard";
 import AuditTable from "./components/AuditTable";
 import Footer from "./components/Footer";
 import Reveal from "./components/Reveal";
-import ViewSwitcher from "./components/Directory";
+import ViewSwitcher from "./components/ViewSwitcher";
 import MonitoredRow from "./components/MonitoredRow";
 import { activeProviders } from "./data/providers";
 import { useI18n } from "./i18n";
@@ -38,6 +38,7 @@ export default function App() {
   const [model, setModel] = useState("all");
   const [sort, setSort] = useState("rating");
   const [view, setView] = useState("grid");
+  const [verifiedOnly, setVerifiedOnly] = useState(false);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -64,8 +65,11 @@ export default function App() {
     if (model !== "all") {
       list = list.filter((p) => p.modelType === model);
     }
+    if (verifiedOnly) {
+      list = list.filter((p) => p.verification === "verified");
+    }
     return sortProviders(list, sort);
-  }, [query, category, model, sort, providerCopy, categoryLabel]);
+  }, [query, category, model, sort, verifiedOnly, providerCopy, categoryLabel]);
 
   const bonusList = useMemo(
     () => filtered.filter((p) => p.verification !== "none"),
@@ -78,16 +82,20 @@ export default function App() {
 
   const handleQuick = (key) => {
     if (key === "verified") {
-      setQuery("verified");
+      setVerifiedOnly((prev) => !prev);
+      setQuery("");
       setCategory("all");
       setModel("all");
     } else if (key === "claude") {
+      setVerifiedOnly(false);
       setQuery("");
       setModel("anthropic");
     } else if (key === "deepseek") {
+      setVerifiedOnly(false);
       setQuery("deepseek");
       setModel("all");
     } else if (key === "agents") {
+      setVerifiedOnly(false);
       setQuery("agent");
       setModel("all");
     }
@@ -99,6 +107,7 @@ export default function App() {
     setCategory("all");
     setModel("all");
     setSort("rating");
+    setVerifiedOnly(false);
   };
 
   return (
@@ -107,7 +116,7 @@ export default function App() {
 
       <main id="top">
         <Hero />
-        <QuickFilters onQuick={handleQuick} onReset={handleReset} />
+        <QuickFilters onQuick={handleQuick} onReset={handleReset} verifiedOnly={verifiedOnly} />
 
         <section id="directory" className="site-shell scroll-mt-24 py-10 lg:py-14" aria-labelledby="catalog-title">
           <div className="flex flex-col gap-6">
