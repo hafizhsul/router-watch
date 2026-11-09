@@ -14,8 +14,8 @@ function getInitials(name) {
 
 /**
  * Monitored gateway row ala aigratis: favicon, name + domain, model count.
- * Favicon hotlinks aigratis; onError falls back to initials. Whole row is
- * one overlay link like ProviderCard.
+ * The favicon is a local copy in /favicons; onError falls back to initials.
+ * Whole row is one overlay link like ProviderCard.
  */
 export default function MonitoredRow({ provider }) {
   const { t } = useI18n();
