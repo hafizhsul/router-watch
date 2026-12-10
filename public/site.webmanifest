@@ -1,11 +1,11 @@
 {
-  "name": "Router Watch | AI API Router Directory",
+  "name": "Router Watch | Free Credit AI Gateway Board",
   "short_name": "Router Watch",
-  "description": "A curated board of AI API gateways, free-credit routers, and referral-heavy model access points.",
+  "description": "Compare every AI gateway with free signup credit, model catalogs, restrictions, and independent audit status in one modern board.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f5f1",
-  "theme_color": "#0f8f6f",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "/icon-192.png",
