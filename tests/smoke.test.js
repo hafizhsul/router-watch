@@ -2,11 +2,13 @@
  * Zero-dependency smoke checks (`npm test`).
  *
  * Guards the things that break silently: provider schema drift, referral code
- * typos, signup URL shape, and locale key parity. Browser behaviour is not
- * covered here — see tests/legacy/ for the retired Playwright script.
+ * typos, signup URL shape, totalCreditUsd, and local favicon files.
  */
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 import {
   PROVIDERS,
@@ -17,9 +19,8 @@ import {
   modelTypes,
   totalCreditUsd,
 } from "../src/data/providers.js";
-import { DEFAULT_LANGUAGE, LANGUAGES, LOCALES } from "../src/i18n/locales.js";
-import { CATEGORY_LABELS, PROVIDER_COPY } from "../src/i18n/providerCopy.js";
 
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const VERIFICATIONS = new Set(["verified", "unverified", "disputed", "none"]);
 const MODEL_TYPES = new Set(["anthropic", "chinese", "wide"]);
 
@@ -50,10 +51,15 @@ test("catalogue has both bonus and monitored entries", () => {
   assert.equal(activeProviders.length, PROVIDERS.length);
 });
 
-test("referral codes point at real providers", () => {
+test("referral codes cover bonus providers and point at real providers", () => {
   const names = new Set(PROVIDERS.map((p) => p.name));
   for (const name of Object.keys(REFERRAL_CODES)) {
     assert.ok(names.has(name), `referral code for unknown provider: ${name}`);
+  }
+  for (const p of PROVIDERS) {
+    if (p.verification !== "none") {
+      assert.ok(REFERRAL_CODES[p.name], `${p.name}: bonus provider missing referral code`);
+    }
   }
 });
 
@@ -82,36 +88,11 @@ test("filters expose only values used by the data", () => {
   for (const m of modelTypes()) assert.ok(MODEL_TYPES.has(m), `unexpected model type ${m}`);
 });
 
-test("every locale defines exactly the English key set", () => {
-  const expected = Object.keys(LOCALES[DEFAULT_LANGUAGE]).sort();
-  for (const code of Object.keys(LANGUAGES)) {
-    const locale = LOCALES[code];
-    assert.ok(locale, `missing locale ${code}`);
-    assert.deepEqual(Object.keys(locale).sort(), expected, `${code}: key mismatch`);
-    for (const [key, value] of Object.entries(locale)) {
-      assert.equal(typeof value, "string", `${code}: ${key} is not a string`);
-      assert.ok(value.trim(), `${code}: ${key} is empty`);
-    }
-  }
-});
-
-test("translated provider copy only names real providers", () => {
-  const names = new Set(PROVIDERS.map((p) => p.name));
-  for (const [code, entries] of Object.entries(PROVIDER_COPY)) {
-    assert.ok(LANGUAGES[code], `copy for unknown language: ${code}`);
-    for (const [name, copy] of Object.entries(entries)) {
-      assert.ok(names.has(name), `${code}: copy for unknown provider ${name}`);
-      assert.ok(copy.description.trim(), `${code}/${name}: empty description`);
-      assert.ok(Array.isArray(copy.tags) && copy.tags.length > 0, `${code}/${name}: no tags`);
-    }
-  }
-});
-
-test("category labels cover every language and category", () => {
-  for (const code of Object.keys(LANGUAGES)) {
-    if (code === DEFAULT_LANGUAGE) continue;
-    for (const c of categories()) {
-      assert.ok(CATEGORY_LABELS[code]?.[c], `${code}: missing label for ${c}`);
-    }
+test("local favicon paths exist under public/", () => {
+  for (const p of PROVIDERS) {
+    if (!("favicon" in p) || !p.favicon) continue;
+    const rel = p.favicon.replace(/^\//, "");
+    const abs = path.join(ROOT, "public", rel);
+    assert.ok(fs.existsSync(abs), `${p.name}: missing favicon file ${p.favicon}`);
   }
 });

@@ -1,37 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Router Watch: every AI gateway with free signup credit, in one board. Compare bonuses, models, and restrictions before you sign up."
-    />
-    <title>Router Watch | Free Credit AI Gateway Board</title>
-
-    <!-- Icons. favicon.svg is theme-aware (prefers-color-scheme); the raster
-         fallbacks use the light tile and are only hit by browsers that do not
-         support SVG favicons. -->
+    <meta name="theme-color" content="#000000" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="shortcut icon" href="/favicon.ico" />
-
-    <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b141c" media="(prefers-color-scheme: dark)" />
-    <script>
-      try {
-        var t = localStorage.getItem("rw-theme");
-        document.documentElement.classList.add(t === "light" ? "light" : "dark");
-      } catch (e) {
-        document.documentElement.classList.add("dark");
-      }
-    </script>
+    <title>Router Watch — Free Credit AI Gateway Board</title>
+    <meta
+      name="description"
+      content="Compare every AI gateway with free signup credit, model catalogs, restrictions, and independent audit status in one modern board."
+    />
+    <meta property="og:title" content="Router Watch — Free Credit AI Gateway Board" />
+    <meta
+      property="og:description"
+      content="Compare every AI gateway with free signup credit, model catalogs, restrictions, and independent audit status in one modern board."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body>
+  <body class="bg-black text-[#F5F3F1] antialiased selection:bg-[#FF4E0E]/30 selection:text-white">
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
